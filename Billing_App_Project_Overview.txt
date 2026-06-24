@@ -1,0 +1,89 @@
+--- Page 1 ---
+Billing SaaS Web Application — Complete Project Overview
+This document contains the complete architecture, frontend structure, backend plan, core features, and future
+roadmap for the Billing SaaS Web Application project. The application is being developed as a modern full-stack
+SaaS platform using React, Node.js, Express, MongoDB, and Tailwind CSS.
+Project Goal
+Build a professional billing and invoice management platform that allows users to:
+ Create invoices
+ Manage clients
+ Track payments
+ View analytics and revenue
+ Export invoices as PDF
+ Handle authentication securely
+ Scale into a production-level SaaS product
+Frontend Stack
+ React + Vite
+ Tailwind CSS
+ React Router DOM
+ Axios
+ Lucide React Icons
+Backend Stack
+ Node.js
+ Express.js
+ MongoDB Atlas
+ Mongoose
+ JWT Authentication
+ bcryptjs
+ dotenv
+Planned Folder Structure
+project-root/
+■■■ client/ (Frontend)
+■■■ server/ (Backend)
+
+--- Page 2 ---
+Frontend Features
+ Modern Dashboard UI
+ Revenue Statistics Cards
+ Invoice Tables
+ Invoice Status Tracking
+ Authentication Pages
+ Protected Routes
+ Responsive Design
+ Dark Theme UI
+ Invoice Creation Form
+ PDF Export UI
+Backend Features
+ JWT Authentication
+ User Registration & Login
+ CRUD Operations for Invoices
+ Protected APIs
+ MongoDB Data Storage
+ Middleware Architecture
+ API Validation
+ Payment Tracking
+Invoice System Features
+ Create Invoice
+ Update Invoice Status
+ Delete Invoice
+ Paid / Pending / Overdue Status
+ Client Information Storage
+ Auto-generated Invoice IDs
+ Revenue Tracking
+Future Advanced Features
+ Razorpay / Stripe Integration
+ Email Invoice Sending
+ AI-based Financial Insights
+ Analytics Dashboard
+ Monthly Revenue Charts
+ Multi-user Team Access
+ Role-based Authentication
+ Cloud Deployment
+
+--- Page 3 ---
+Authentication Flow
+1. User registers account
+2. Password gets hashed using bcryptjs
+3. JWT token generated
+4. Token stored in frontend
+5. Protected routes validated using middleware
+Development Roadmap
+Phase 1 — Frontend UI
+Phase 2 — Backend APIs
+Phase 3 — Authentication
+Phase 4 — Invoice CRUD
+Phase 5 — PDF Export
+Phase 6 — Payment Integration
+Phase 7 — Deployment
+This project is structured like a real-world SaaS application and can be extended into a production-ready billing and
+finance management platform.

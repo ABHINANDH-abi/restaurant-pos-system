@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model customers {
+  id             Int       @id @default(autoincrement())
+  name           String?   @db.VarChar(100)
+  phone          String?   @unique @db.VarChar(20)
+  loyalty_points Int?      @default(0)
+  total_visits   Int?      @default(0)
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+  orders         orders[]
+}
+
+model order_items {
+  id         Int      @id @default(autoincrement())
+  order_id   Int
+  product_id Int
+  quantity   Int
+  price      Decimal  @db.Decimal(10, 2)
+  orders     orders   @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_order")
+  products   products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_product")
+}
+
+model orders {
+  id            Int           @id @default(autoincrement())
+  bill_no       Int?
+  customer_id   Int?
+  table_number  String?       @db.VarChar(20)
+  order_type    String        @db.VarChar(50)
+  status        String?       @default("pending") @db.VarChar(50)
+  total_amount  Decimal?      @default(0) @db.Decimal(10, 2)
+  created_at    DateTime?     @default(now()) @db.Timestamp(6)
+  employee_name String?       @db.VarChar(100)
+  store_name    String?       @db.VarChar(100)
+  notes         String?       @db.Text
+  employee_rating Int?
+  discount      Decimal?      @default(0) @db.Decimal(10, 2)
+  order_items   order_items[]
+  customers     customers?    @relation(fields: [customer_id], references: [id], onUpdate: NoAction, map: "fk_customer")
+  payments      payments[]
+}
+
+model payments {
+  id             Int       @id @default(autoincrement())
+  order_id       Int
+  payment_method String    @db.VarChar(50)
+  amount         Decimal   @db.Decimal(10, 2)
+  status         String?   @default("paid") @db.VarChar(50)
+  paid_at        DateTime? @default(now()) @db.Timestamp(6)
+  orders         orders    @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_payment_order")
+}
+
+model products {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(150)
+  category       String?       @db.VarChar(100)
+  price          Decimal       @db.Decimal(10, 2)
+  stock          Int?          @default(0)
+  is_available   Boolean?      @default(true)
+  store_name     String?       @db.VarChar(100)
+  unit           String?       @db.VarChar(50)
+  tax_percentage Decimal       @default(5.00) @db.Decimal(5, 2)
+  created_at     DateTime?     @default(now()) @db.Timestamp(6)
+  order_items    order_items[]
+}
+
+model users {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(100)
+  email      String    @unique @db.VarChar(150)
+  password   String    @db.VarChar(255)
+  role       String    @db.VarChar(50)
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+}
+
+model archived_days {
+  id           Int      @id @default(autoincrement())
+  date         DateTime @default(now())
+  total_orders Int
+  total_amount Decimal  @db.Decimal(10, 2)
+  bills_json   String   @db.Text
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+}
+
+model invoice_sequence {
+  name String @id @db.VarChar(50)
+  val  Int    @default(0)
+}
+
+model tables {
+  id           Int      @id @default(autoincrement())
+  table_number String   @db.VarChar(50)
+  section      String   @db.VarChar(50) // "AC" or "Non-AC"
+  store_name   String?  @db.VarChar(100)
+  
+  @@unique([table_number, store_name], map: "unique_table_store")
+}
+
